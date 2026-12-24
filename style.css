@@ -2,7 +2,7 @@
 :root {
   --paper: #fcfdfd;
   --ink: #1f2527;
-  --muted: #667073;
+  --muted: #566064;
   --line: #dfe3e2;
   --accent: #163d54;      /* Prussian blue: header, footer, headings, links */
   --warm: #7d5f2a;        /* dark brass: years, paper status, hover */
@@ -11,7 +11,7 @@
   --fs-title: 2rem;
   --fs-heading: 1.375rem;
   --fs-text: 1rem;
-  --fs-small: 0.9rem;
+  --fs-small: 0.94rem;
   --serif: "Newsreader", Georgia, "Noto Serif TC", serif;
   --sans: "Libre Franklin", "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
@@ -79,7 +79,7 @@ details p { margin: 8px 0 0; }
 
 /* Rows with a date on the right */
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 24px; padding: 9px 0; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 24px; padding: 9px 0; border-top: 1px solid var(--line); }
 .when { color: var(--warm); font-size: var(--fs-small); text-align: right; font-variant-numeric: tabular-nums; }
 .rows small { display: block; color: var(--muted); font-size: var(--fs-small); }
 
