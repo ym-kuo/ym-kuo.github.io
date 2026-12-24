@@ -4,12 +4,11 @@
   --ink: #1f2527;
   --muted: #667073;
   --line: #dfe3e2;
-  --accent: #2c4a66;      /* deep blue: name, headings, links */
-  --warm: #9a5426;        /* burnt apricot: years, hover */
-  --highlight: #e2a673;   /* underline of the current page */
-  --tint: #dde8f0;        /* mist blue: header and footer */
+  --accent: #163d54;      /* Prussian blue: header, footer, headings, links */
+  --warm: #7d5f2a;        /* dark brass: years, paper status, hover */
+  --highlight: #b8955a;   /* brass: line under the header and current page */
   /* Type scale: page title, section heading, text, small text */
-  --fs-title: 2.25rem;
+  --fs-title: 2rem;
   --fs-heading: 1.375rem;
   --fs-text: 1rem;
   --fs-small: 0.9rem;
@@ -32,11 +31,10 @@ a:hover { color: var(--warm); text-decoration-thickness: 2px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
 
 /* Top navigation */
-.top { background: var(--tint); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-top: 22px; padding-bottom: 18px; }
 .brand { font: 500 1.125rem/1.3 var(--serif); color: var(--accent); text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
-.top nav a { padding: 6px 0; font-size: var(--fs-small); color: #465a6d; text-decoration: none; border-bottom: 2px solid transparent; }
+.top nav a { padding: 6px 0; font-size: var(--fs-small); text-decoration: none; border-bottom: 2px solid transparent; }
 .top nav a:hover { color: var(--accent); }
 .top nav a[aria-current] { color: var(--accent); border-color: var(--highlight); }
 
@@ -44,18 +42,27 @@ a:hover { color: var(--warm); text-decoration-thickness: 2px; }
 .page { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 72px; padding-top: 56px; padding-bottom: 88px; }
 .side { font-size: var(--fs-small); line-height: 1.55; }
 .side img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.side .name { margin: 20px 0 4px; font: 500 1.125rem/1.3 var(--serif); }
-.side p { margin: 0 0 16px; color: var(--muted); }
+.side .name { display: none; }  /* the name is already in the header */
+.side p { margin: 16px 0; color: var(--muted); }
 .side ul { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
 .side li { padding: 3px 0; }
 .side li a { text-decoration: none; }
 .side li a:hover { text-decoration: underline; }
 
 main { max-width: 700px; }
-h1 { margin: 0 0 24px; font: 400 var(--fs-title)/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+h1 { margin: -4px 0 24px; font: 400 var(--fs-title)/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
 h2 { color: var(--accent); margin: 52px 0 14px; font: 500 var(--fs-heading)/1.3 var(--serif); }
 h3 { margin: 28px 0 6px; font: 600 1rem/1.5 var(--sans); }
-main p { margin: 0 0 18px; }
+main p { margin: 0 0 18px; text-wrap: pretty; }
+
+/* Home page */
+@media (min-width: 761px) {
+  body:not(.inner) h1 { margin: 20px 0 32px; }  /* start a little below the top of the photo */
+  body:not(.inner) main p { margin-bottom: 26px; }
+}
+.cv-link { display: inline-block; margin-top: 24px; padding-bottom: 2px; line-height: 1.5; border-bottom: 1px solid var(--highlight); text-decoration: none; }
+.cv-link:hover { border-color: var(--warm); }
+h1 .zh { margin-left: 0.3em; font: 400 0.86em/1 "Noto Serif TC", "Microsoft JhengHei", serif; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; }
 
 /* Papers */
 .papers { list-style: none; margin: 0; padding: 0; }
@@ -66,15 +73,18 @@ details { margin-top: 6px; font-size: var(--fs-small); }
 summary { width: fit-content; color: var(--accent); cursor: pointer; }
 details p { margin: 8px 0 0; }
 
-.meta b { color: var(--warm); font-weight: 600; margin-right: 4px; }
+.meta b { color: var(--warm); font-weight: 400; }
 .more { margin-top: 40px; font-size: 1rem; }
 .more > summary { margin-bottom: 14px; font: 500 var(--fs-heading)/1.3 var(--serif); }
 
 /* Rows with a date on the right */
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; padding: 9px 0; border-top: 1px solid var(--line); }
-.rows .when { color: var(--warm); font-size: var(--fs-small); text-align: right; font-variant-numeric: tabular-nums; }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 24px; padding: 9px 0; border-top: 1px solid var(--line); }
+.when { color: var(--warm); font-size: var(--fs-small); text-align: right; font-variant-numeric: tabular-nums; }
 .rows small { display: block; color: var(--muted); font-size: var(--fs-small); }
+
+.rows.titled li { padding: 18px 0; }
+.talk { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 24px; padding-top: 2px; color: var(--muted); font-size: var(--fs-small); }
 
 .plain { margin: 0; padding-left: 18px; }
 .plain li { padding: 3px 0; }
@@ -83,7 +93,7 @@ details p { margin: 8px 0 0; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
 
-footer { background: var(--tint); color: #465a6d; font-size: var(--fs-small); }
+footer { font-size: var(--fs-small); }
 footer .wrap { padding-top: 20px; padding-bottom: 28px; }
 
 @media (max-width: 760px) {
@@ -91,13 +101,21 @@ footer .wrap { padding-top: 20px; padding-bottom: 28px; }
   .top nav { gap: 0 20px; }
   .page { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; padding-bottom: 56px; }
   .side { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 18px; }
-  .side .name { margin-top: 0; }
-  .side p { margin-bottom: 8px; }
+  .side p { margin: 0 0 8px; }
   .side ul { display: flex; flex-wrap: wrap; gap: 0 16px; grid-column: 1 / -1; margin-top: 16px; padding-top: 10px; }
+  .cv-link { margin-top: 6px; }
   /* Inner pages: go straight to the content on phones */
   .inner .side { display: none; }
-  h1 { font-size: 1.9rem; }
+  h1 { margin-top: 0; font-size: 1.75rem; }
   h2 { margin-top: 40px; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .rows .when { text-align: left; }
+  .talk { gap: 16px; }
 }
+
+/* Richer colour: deep blue header and footer, warm accents */
+.top, footer { background: var(--accent); }
+.top { border-bottom: 2px solid var(--highlight); }
+.brand, .top nav a:hover, .top nav a[aria-current] { color: #fff; }
+.top nav a, footer { color: #d3dfe9; }
+.top a:focus-visible { outline-color: #fff; }
