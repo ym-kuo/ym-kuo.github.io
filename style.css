@@ -19,6 +19,10 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
 body {
+  display: flex;           /* keeps the footer at the bottom on short pages */
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -39,7 +43,7 @@ a:hover { color: var(--warm); text-decoration-thickness: 2px; }
 .top nav a[aria-current] { color: var(--accent); border-color: var(--highlight); }
 
 /* Sidebar + content */
-.page { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 72px; padding-top: 56px; padding-bottom: 88px; }
+.page { display: grid; width: 100%; grid-template-columns: 208px minmax(0, 1fr); gap: 72px; padding-top: 56px; padding-bottom: 88px; }
 .side { font-size: var(--fs-small); line-height: 1.55; }
 .side img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .side .name { display: none; }  /* the name is already in the header */
@@ -93,7 +97,7 @@ details p { margin: 8px 0 0; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
 
-footer { font-size: var(--fs-small); }
+footer { margin-top: auto; font-size: var(--fs-small); }
 footer .wrap { padding-top: 20px; padding-bottom: 28px; }
 
 @media (max-width: 760px) {
